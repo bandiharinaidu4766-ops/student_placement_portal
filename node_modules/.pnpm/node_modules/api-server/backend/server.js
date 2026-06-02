@@ -3,18 +3,13 @@ const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
 const Groq = require("groq-sdk");
+const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 // 🔥 DEBUG
 console.log("🔥 NEW SERVER FILE RUN AVUTHUNDI 🔥");
 
-// ✅ GROQ SETUP — మీ key ఇక్కడ replace చేయండి
-const groq = new Groq({
-  apiKey: process.env.GROQ_API_KEY,
-});
-
-
 // ✅ CONNECT DB
-require("dotenv").config();
+mongoose.connect(process.env.MONGO_URI)
 
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB Connected ✅"))
